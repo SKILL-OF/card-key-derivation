@@ -42,6 +42,30 @@
 
 set -euo pipefail
 
+# INTERNAL SCRIPT — do not call directly.
+# Use with-credential.sh [OPTIONS] -- COMMAND instead.
+# This guard prevents accidental standalone invocation that would print the
+# plaintext credential to stdout where it could be captured by a tool or shell.
+if [[ "${_WITH_CREDENTIAL_ACTIVE:-}" != "1" ]]; then
+  cat >&2 <<'GUARD'
+error: assemble-password.sh is an internal script — do not call it directly.
+
+  Its stdout is the plaintext credential. Calling it standalone leaks the credential
+  into your tool output, shell history, or LLM context.
+
+  Instead use:
+    with-credential.sh [OPTIONS] -- COMMAND
+
+  Safe ways to verify the vault is readable without printing the credential:
+    with-credential.sh -- wc -c                    # prints byte count only
+    with-credential.sh -- bash -c 'cat >/dev/null' # verifies assembly, discards output
+
+  To debug a consumer (e.g. headless-login), test it with dummy input:
+    printf 'dummy\n' | github-headless-login.sh
+GUARD
+  exit 2
+fi
+
 SCRIPT_DIR="$(dirname "$0")"
 
 usage() {
