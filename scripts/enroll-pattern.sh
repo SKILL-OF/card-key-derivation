@@ -79,6 +79,9 @@ if tokens:
         # Bare deck code (e.g. P2E)
         deck_code = deck_code or first
         start = 1
+        while start < len(tokens) and tokens[start] == first:
+            print(f'WARNING: repeated deck code {first!r} dropped from pattern', file=__import__('sys').stderr)
+            start += 1
 
 result = []
 if deck_code:
