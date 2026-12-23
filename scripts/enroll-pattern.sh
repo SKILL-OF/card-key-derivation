@@ -75,6 +75,9 @@ if tokens:
         print(f'  got: {first}  ->  using deck: {deck_code}', file=__import__('sys').stderr)
         print(f'  put card number in CARD_ID in your account .env instead', file=__import__('sys').stderr)
         start = 1
+        while start < len(tokens) and tokens[start] == parts[0]:
+            print(f'WARNING: repeated deck code {parts[0]!r} dropped from pattern', file=__import__('sys').stderr)
+            start += 1
     else:
         # Bare deck code (e.g. P2E)
         deck_code = deck_code or first
@@ -96,5 +99,5 @@ print('/' + '/'.join(result) + '/')
 PUBKEY=$(age-keygen -y "$AGE_KEY")
 printf '%s' "$TRANSLATED" | age -r "$PUBKEY" > "$VAULT_DIR/$PATTERN_VAULT"
 chmod 0600 "$VAULT_DIR/$PATTERN_VAULT"
-echo "Stored as: $TRANSLATED" >&2
+echo "Stored (pattern not echoed)." >&2
 unset TRANSLATED PUBKEY RAW_PATTERN
