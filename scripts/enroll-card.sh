@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# enroll-card.sh — store a card in vault keyed by card ID (e.g. P2E.299)
+# enroll-card.sh — store a card in vault keyed by card ID (e.g. EX.042)
 # Accepts any of:
-#   P2E.299/>word1/word2/>word3/word4/word5
-#   P2E.299/>word1,word2,>word3,word4,word5
-#   P2E.299/🟨UMPIRE🔵SPINNING WHEEL🟤DINE🟩MISMATCH🔴TRACK  (pass-through)
+#   EX.042/>word1/word2/>word3/word4/word5
+#   EX.042/>word1,word2,>word3,word4,word5
+#   EX.042/🟨KILO🔵LIMA MIKE🟤NOVEMBER🟩OSCAR🔴PAPA  (pass-through)
 #   Multiline: prefix on first line, one word per subsequent line
 # Symbol prefix: > or ▶ means ▶ present (square emoji); no prefix = circle emoji
 #
-# Card ID (prefix before first /) must contain a dot (e.g. P2E.299, MTG.001, BC.42).
+# Card ID (prefix before first /) must contain a dot (e.g. EX.042, MTG.001, BC.42).
 # Works with any physical card: game cards, playing cards, business cards, etc.
 #
 # Environment:
@@ -40,14 +40,14 @@ emoji_for() {
   esac
 }
 
-echo "Paste card line (e.g. P2E.299/>word/word/>word/word/word) then press Enter:" >&2
+echo "Paste card line (e.g. EX.042/>word/word/>word/word/word) then press Enter:" >&2
 read -r INPUT
 
 PREFIX="${INPUT%%/*}"
 PAYLOAD="${INPUT#*/}"
 
 if [[ ! "$PREFIX" =~ \. ]]; then
-  echo "ERROR: prefix must include card ID with a dot, e.g. P2E.299 or MTG.001" >&2
+  echo "ERROR: prefix must include card ID with a dot, e.g. EX.042 or MTG.001" >&2
   exit 1
 fi
 

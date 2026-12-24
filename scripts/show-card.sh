@@ -2,7 +2,7 @@
 # show-card.sh — decrypt a card vault and render as markdown table
 #
 # Usage: show-card.sh <CARD_ID>
-#   CARD_ID  card identifier, e.g. P2E.1 or P2E.299
+#   CARD_ID  card identifier, e.g. EX.042 or EX.007
 #            resolves to VAULT_DIR/CARDS_SUBDIR/CARD_ID.age
 #            falls back to VAULT_DIR/gh-card.age if that file doesn't exist
 #
@@ -15,9 +15,9 @@
 #                  default: cards
 #
 # Examples:
-#   show-card.sh P2E.1
-#   show-card.sh P2E.299
-#   VAULT_DIR=/mnt/other/secrets show-card.sh P2E.1
+#   show-card.sh EX.042
+#   show-card.sh EX.007
+#   VAULT_DIR=/mnt/other/secrets show-card.sh EX.042
 
 set -euo pipefail
 
@@ -39,7 +39,7 @@ CARD_ID="${1:-${CARD_ID:-}}"
 if [[ -z "$CARD_ID" ]]; then
   echo "error: no card ID specified" >&2
   echo "" >&2
-  echo "usage: show-card.sh <CARD_ID>   (e.g. P2E.1, P2E.299)" >&2
+  echo "usage: show-card.sh <CARD_ID>   (e.g. EX.042, EX.007)" >&2
   echo "       or set CARD_ID in your account .env" >&2
   echo "" >&2
   echo "available cards:" >&2

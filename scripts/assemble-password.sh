@@ -4,7 +4,7 @@
 # Usage: assemble-password.sh [--env FILE] [--card CARD_ID]
 #
 #   --env FILE     load account context from FILE (default: .env in CWD if present)
-#   --card CARD_ID override the card to use (e.g. P2E.1); overrides CARD_ID from env
+#   --card CARD_ID override the card to use (e.g. EX.042); overrides CARD_ID from env
 #
 # Context resolution order (highest priority first):
 #   1. Flags passed to this script (--card)
@@ -13,7 +13,7 @@
 #   4. Built-in defaults (for vault paths; CARD_ID has no default and is required)
 #
 # Required in env / .env:
-#   CARD_ID        card shortcode: DECK_CODE.CARD_NUM  e.g. P2E.1
+#   CARD_ID        card shortcode: DECK_CODE.CARD_NUM  e.g. EX.042
 #                  the account's FK to a specific card in a specific deck
 #
 # Optional in env / .env:
@@ -31,13 +31,13 @@
 # Pattern format in vault: DECK_CODE/TOKEN/TOKEN/...
 #   DECK_CODE  deck FK (e.g. P2E) — validated against CARD_ID's deck at run time
 #   emoji      look up word from card row; ALL CAPS if square (▶), lowercase if circle
-#   #          expands to the card number from CARD_ID (e.g. P2E.1 -> "1")
+#   #          expands to the card number from CARD_ID (e.g. EX.042 -> "1")
 #   literal    any other token appended as-is (e.g. !, 42)
 #
 # Examples:
 #   assemble-password.sh
 #   assemble-password.sh --env ~/.AWG26/.AO/GitHub/auth/accounts/aurora-thesean/.env
-#   assemble-password.sh --card P2E.299
+#   assemble-password.sh --card EX.042
 #   cd ~/.AWG26/.AO/GitHub/auth/accounts/aurora-thesean && assemble-password.sh
 
 set -euo pipefail
@@ -97,7 +97,7 @@ LOOKUP_DIR="$SCRIPT_DIR/../lookup"
 # CARD_ID is required — it is the account's FK to a specific card
 if [[ -z "${CARD_ID:-}" ]]; then
   echo "error: CARD_ID not set" >&2
-  echo "  add CARD_ID=DECK.NUM (e.g. P2E.1) to your account .env" >&2
+  echo "  add CARD_ID=DECK.NUM (e.g. EX.042) to your account .env" >&2
   echo "  or pass --card DECK.NUM" >&2
   exit 1
 fi
@@ -106,7 +106,7 @@ fi
 DECK_CODE="${CARD_ID%.*}"
 CARD_NUM="${CARD_ID##*.}"
 if [[ "$DECK_CODE" == "$CARD_ID" ]]; then
-  echo "error: CARD_ID must be DECK_CODE.CARD_NUM (e.g. P2E.1), got: $CARD_ID" >&2
+  echo "error: CARD_ID must be DECK_CODE.CARD_NUM (e.g. EX.042), got: $CARD_ID" >&2
   exit 1
 fi
 
