@@ -11,18 +11,18 @@ Each card row is encoded as a single emoji carrying two dimensions of informatio
 | Category | Color (P=yellow, O=blue, A=brown, D=green, AP=red) | 🟡=P, 🔵=O |
 | ▶ symbol | Shape (square=present, circle=absent) | 🟨=P+▶, 🟡=P+no▶ |
 
-A full card in condensed form: `P2E.299/🟨UMPIRE🔵SPINNING WHEEL🟤DINE🟩MISMATCH🔴TRACK`
+A full card in condensed form: `EX.001/🟨ALPHA🔵BRAVO CHARLIE🟤DELTA🟩ECHO🔴FOXTROT`
 
 ## Passcode pattern
 
-Stored separately as an encrypted emoji sequence: `🟨/🔵/🟤/.299/`
+Stored separately as an encrypted emoji sequence: `🟨/🔵/🟤/.001/`
 
 Pattern tokens are either emojis (resolved to card words with capitalization from ▶) or literals (appended as-is).
 
 ## Enrollment
 
 ```bash
-npm run enroll-card      # enter card: P2E.299/>word/word/>word/word/word
+npm run enroll-card      # enter card: EX.001/>word/word/>word/word/word
 npm run enroll-pattern   # store emoji pattern
 npm run enroll-colors    # store color→category lookup (encrypted)
 npm run enroll-editions  # store edition nicknames (encrypted)

@@ -21,7 +21,7 @@
 #   Lowercase = circle emoji (no symbol)        = word will be lowercase
 #   P/p  O/o  A/a  D/d  AP/ap
 #
-# WARNING: if you type a card shortcode (e.g. P2E.1) as the prefix,
+# WARNING: if you type a card shortcode (e.g. EX.001) as the prefix,
 # the card number will be stripped and a warning shown. The card number
 # belongs in CARD_ID in your account .env, not in the pattern.
 #
@@ -68,7 +68,7 @@ if tokens:
         # First token is a category token — no prefix in input
         deck_code = deck_code or ''
     elif '.' in first:
-        # Old card shortcode format (e.g. P2E.1) — strip card num, warn
+        # Old card shortcode format (e.g. EX.001) — strip card num, warn
         parts = first.rsplit('.', 1)
         deck_code = deck_code or parts[0]
         print(f'WARNING: card number stripped from pattern prefix', file=__import__('sys').stderr)
